@@ -1,6 +1,8 @@
 .shopchop-video-slide,
 .shopchop-video-fallback-slide {
 	position: relative;
+	/* Its contents are absolutely positioned, so without a ratio the slide collapses to 0px tall. Square matches the product images. */
+	aspect-ratio: 1 / 1;
 }
 
 .shopchop-video-placeholder {
