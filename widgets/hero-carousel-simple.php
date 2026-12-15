@@ -167,7 +167,7 @@ class ShopChop_Hero_Carousel_Simple extends \Elementor\Widget_Base
 		<div class="shopchop-hero-simple">
 			<?php if ($bg_url) : ?>
 				<div class="hero-simple-bg" aria-hidden="true">
-					<img src="<?php echo esc_url($bg_url); ?>"<?php if ($bg_srcset) : ?> srcset="<?php echo esc_attr($bg_srcset); ?>" sizes="100vw"<?php endif; ?> alt="" class="hero-simple-bg-img" loading="eager" style="<?php echo esc_attr($bg_style); ?>">
+					<img src="<?php echo esc_url($bg_url); ?>"<?php if ($bg_srcset) : ?> srcset="<?php echo esc_attr($bg_srcset); ?>" sizes="100vw"<?php endif; ?> alt="" class="hero-simple-bg-img" loading="eager" fetchpriority="high" style="<?php echo esc_attr($bg_style); ?>">
 				</div>
 			<?php endif; ?>
 

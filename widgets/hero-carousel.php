@@ -214,6 +214,7 @@ class ShopChop_Hero_Carousel extends \Elementor\Widget_Base
 						$target      = ! empty($slide['slide_link']['is_external']) ? '_blank' : '_self';
 						$rel         = 'noopener' . (! empty($slide['slide_link']['nofollow']) ? ' noreferrer nofollow' : '');
 						$loading     = $index === 0 ? 'eager' : 'lazy';
+						$priority    = $index === 0 ? 'high' : 'low'; // First slide is the LCP image; later slides start hidden.
 					?>
 						<div class="<?php echo $is_multi ? 'swiper-slide ' : ''; ?>shopchop-hero-slide">
 							<?php if ($link_url) : ?>
@@ -234,6 +235,7 @@ class ShopChop_Hero_Carousel extends \Elementor\Widget_Base
 									<img src="<?php echo esc_url($desktop_url); ?>"
 										alt="<?php echo esc_attr($title); ?>"
 										loading="<?php echo esc_attr($loading); ?>"
+										fetchpriority="<?php echo esc_attr($priority); ?>"
 										class="shopchop-hero-img">
 								</picture>
 
