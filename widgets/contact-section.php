@@ -210,6 +210,7 @@ class ShopChop_Contact_Section extends \Elementor\Widget_Base
 		$primary_url   = $primary_link['url']                    ?? '';
 		$contacts      = $settings['secondary_contacts']         ?? [];
 		$bg_url        = $settings['background_image']['url']    ?? '';
+		$bg_srcset     = wp_get_attachment_image_srcset((int) ($settings['background_image']['id'] ?? 0), 'full');
 		$bg_blur       = $settings['background_blur']['size']    ?? 4;
 		$bg_opacity    = $settings['background_opacity']['size']  ?? 25;
 		$bg_style      = sprintf('filter:blur(%dpx);opacity:%s%%;', (int) $bg_blur, esc_attr($bg_opacity));
@@ -218,7 +219,7 @@ class ShopChop_Contact_Section extends \Elementor\Widget_Base
 		<div class="shopchop-contact-section">
 			<?php if ($bg_url) : ?>
 				<div class="contact-section-bg" aria-hidden="true">
-					<img src="<?php echo esc_url($bg_url); ?>" alt="" class="contact-section-bg-img" loading="lazy" style="<?php echo esc_attr($bg_style); ?>">
+					<img src="<?php echo esc_url($bg_url); ?>"<?php if ($bg_srcset) : ?> srcset="<?php echo esc_attr($bg_srcset); ?>" sizes="100vw"<?php endif; ?> alt="" class="contact-section-bg-img" loading="lazy" style="<?php echo esc_attr($bg_style); ?>">
 				</div>
 			<?php endif; ?>
 

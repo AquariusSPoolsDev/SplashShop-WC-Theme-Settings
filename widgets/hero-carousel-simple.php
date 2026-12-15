@@ -159,6 +159,7 @@ class ShopChop_Hero_Carousel_Simple extends \Elementor\Widget_Base
 		$subheading = $settings['subheading_text'] ?? '';
 		$buttons    = $settings['buttons']         ?? [];
 		$bg_url     = $settings['background_image']['url'] ?? '';
+		$bg_srcset  = wp_get_attachment_image_srcset((int) ($settings['background_image']['id'] ?? 0), 'full');
 		$bg_blur    = $settings['background_blur']['size'] ?? 4;
 		$bg_style   = sprintf('filter:blur(%dpx);', (int) $bg_blur);
 ?>
@@ -166,7 +167,7 @@ class ShopChop_Hero_Carousel_Simple extends \Elementor\Widget_Base
 		<div class="shopchop-hero-simple">
 			<?php if ($bg_url) : ?>
 				<div class="hero-simple-bg" aria-hidden="true">
-					<img src="<?php echo esc_url($bg_url); ?>" alt="" class="hero-simple-bg-img" loading="eager" style="<?php echo esc_attr($bg_style); ?>">
+					<img src="<?php echo esc_url($bg_url); ?>"<?php if ($bg_srcset) : ?> srcset="<?php echo esc_attr($bg_srcset); ?>" sizes="100vw"<?php endif; ?> alt="" class="hero-simple-bg-img" loading="eager" style="<?php echo esc_attr($bg_style); ?>">
 				</div>
 			<?php endif; ?>
 
