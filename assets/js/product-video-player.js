@@ -203,7 +203,7 @@
 			slideEl.dataset.videoState = 'placeholder';
 			placeholder.hidden = false;
 			playerEl.hidden = true;
-			playerEl.innerHTML = '';
+			playerEl.replaceChildren();
 			muteBtn.hidden = true;
 			manuallyPaused = false;
 		}
